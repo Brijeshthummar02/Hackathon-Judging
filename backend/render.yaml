@@ -1,0 +1,17 @@
+services:
+- type: web
+  name: hackathon-judging-backend
+  runtime: python
+  plan: free
+  buildCommand: pip install -r requirements.txt
+  startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+  envVars:
+  - key: DATABASE_URL
+    sync: false          # set in the Render dashboard
+  - key: SECRET_KEY
+    generateValue: true
+  - key: CORS_ORIGINS
+    sync: false          # e.g. https://your-frontend.example.com
+  - key: ADMIN_PASSWORD
+    sync: false          # initial admin password (optional)
+  healthCheckPath: /health
